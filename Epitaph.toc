@@ -1,0 +1,42 @@
+## Interface: 16001
+## Title: Epitaph
+## Notes: Self-imposed Hardcore death log for WoW: Forever. One life, every death remembered.
+## Author: Simone
+## Version: 1.0.0
+## OptionalDeps: EllesmereUI
+## IconTexture: Interface\AddOns\Epitaph\Media\icon
+## AddonCompartmentFunc: Epitaph_OnAddonCompartmentClick
+## AddonCompartmentFuncOnEnter: Epitaph_OnAddonCompartmentEnter
+## AddonCompartmentFuncOnLeave: Epitaph_OnAddonCompartmentLeave
+## SavedVariables: EpitaphDB
+## SavedVariablesPerCharacter: EpitaphCharDB
+
+Locale.lua
+Core.lua
+Run.lua
+Death.lua
+Comm.lua
+Stats.lua
+Guild.lua
+Sync.lua
+Epitaph.lua
+Runs.lua
+Rules.lua
+Respects.lua
+UI\Skin.lua
+UI\Widgets.lua
+UI\Toast.lua
+UI\Banner.lua
+UI\Heatmap.lua
+UI\Tooltip.lua
+UI\Badge.lua
+UI\Gravestone.lua
+UI\MainFrame.lua
+UI\PageRun.lua
+UI\PageLog.lua
+UI\PageGraveyard.lua
+UI\PageGuild.lua
+UI\PageStats.lua
+UI\PageSettings.lua
+UI\Options.lua
+Commands.lua
