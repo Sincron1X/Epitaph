@@ -2,12 +2,14 @@
 
 # Epitaph (v1.0.0)
 
+**Download:** [CurseForge](https://www.curseforge.com/wow/addons/epitaph) · [GitHub releases](https://github.com/Sincron1X/Epitaph/releases)
+
 A death log for players running a self-imposed Hardcore challenge on **WoW: Forever** (Normal, PvP or RP ruleset) while the official Hardcore ruleset is not out yet.
 
 Epitaph is in English. All strings are in `Locale.lua`, ready for translations.
 
 ## Installation
-Install it from CurseForge, or download the latest release from GitHub. Copy the `Epitaph` folder to:
+Install it from [CurseForge](https://www.curseforge.com/wow/addons/epitaph), or download the latest release from GitHub. Copy the `Epitaph` folder to:
 ```
 World of Warcraft\_forever_\Interface\AddOns\Epitaph
 ```
