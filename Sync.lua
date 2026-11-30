@@ -17,7 +17,8 @@ local MAX_AGE = 7 * 86400   -- never ask for more than a week back
 local MARGIN = 3600         -- re-ask the last hour, in case of clock drift
 local MAX_REPLY = 40
 local REQUEST_DELAY = 20    -- seconds after login (channel join + guild roster)
-local SUMMARY_DELAY = 70    -- seconds after the request to print the summary
+local SUMMARY_DELAY = 50    -- seconds after the request to show the summary (40 replies at 1/s + delay)
+local SEEN_EVERY = 60       -- how often "last seen" is saved, in case the game closes without a logout
 
 local function F(v) return v == nil and "" or tostring(v) end
 
@@ -25,6 +26,8 @@ local serving = {}      -- [requester] = true while we answer them
 local answered = {}     -- [requester] = GetTime() of the last answer (ours or someone else's)
 local received = 0      -- deaths added by replies to our own request
 local requested = false
+local awaySince         -- when this account was last seen in game, read at login
+local loginAt
 
 local function DeathTime(rec)
     return rec.at or rec.ts or 0
@@ -49,15 +52,60 @@ function ns:RequestHistory()
     self:Debug("history requested since", date("%d/%m %H:%M", since))
     C_Timer.After(SUMMARY_DELAY, function()
         requested = false
-        if received > 0 then ns:Print(L.SYNC_DONE, received) end
+        ns:ShowAwaySummary(received)
     end)
 end
 
+-- "While you were away": other players' deaths between the last time this
+-- account was in game and this login, and the creature that killed most.
+function ns:AwaySummary()
+    if not awaySince then return 0 end
+    local count, byKiller = 0, {}
+    for _, rec in pairs(self.db.deaths) do
+        local t = DeathTime(rec)
+        if t > awaySince and t <= (loginAt or time()) and not rec.own then
+            count = count + 1
+            if rec.killer and not rec.environmental then
+                byKiller[rec.killer] = (byKiller[rec.killer] or 0) + 1
+            end
+        end
+    end
+    local top, topN = nil, 0
+    for k, n in pairs(byKiller) do
+        if n > topN or (n == topN and top and k < top) then top, topN = k, n end
+    end
+    return count, top, topN
+end
+
+function ns:ShowAwaySummary(synced)
+    local count, top, topN = self:AwaySummary()
+    if count > 0 then
+        if top and topN > 1 then
+            self:Print(L.AWAY_SUMMARY_KILLER, count, top, topN)
+        else
+            self:Print(L.AWAY_SUMMARY, count)
+        end
+    elseif (synced or 0) > 0 then
+        self:Print(L.SYNC_DONE, synced)
+    end
+end
+
+local function SaveSeen()
+    if ns.db then ns.db.lastSeen = time() end
+end
+
+
 ns:On("PLAYER_LOGIN", function()
+    awaySince = ns.db.lastSeen
+    loginAt = time()
+    SaveSeen()
+    C_Timer.NewTicker(SEEN_EVERY, SaveSeen)
     C_Timer.After(REQUEST_DELAY, function()
         if ns.db.settings.historySync then ns:RequestHistory() end
     end)
 end)
+
+ns:On("PLAYER_LOGOUT", SaveSeen)
 
 ------------------------------------------------------------------------------
 -- Answering
@@ -125,7 +173,7 @@ local function OnReply(f, who)
     rec.ts = rec.at or rec.ts
     rec.claimedWitnesses = tonumber(f[nextIndex]) or 0
     if rec.at and rec.at > time() + 3600 then return end -- from the future: ignore
-    if ns:AddDeath(rec) and requested and ns.SameName(requester, ns.PlayerName()) then
+    if ns:AddDeath(rec) and requested and ns.NameMatches(ns.PlayerName(), requester) then
         received = received + 1
     end
 end

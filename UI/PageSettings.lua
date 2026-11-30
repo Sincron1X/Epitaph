@@ -65,6 +65,7 @@ ns:RegisterPage("settings", L.TAB_SETTINGS, 6, function(f)
         function(v) s().minLevel = v end)
     minLevel:SetPoint("TOPLEFT", c, "BOTTOMLEFT", 0, -10)
     c = Check(L.OPT_ASKEPITAPH, "askEpitaph", minLevel, 6)
+    c = Check(L.OPT_SCREENSHOT, "deathScreenshot", c)
 
     -- Left: guild ---------------------------------------------------------------
     local guildTitle = Section(L.SECTION_GUILD, c)

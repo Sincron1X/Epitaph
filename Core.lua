@@ -1,6 +1,6 @@
 local ADDON, ns = ...
 
-ns.VERSION  = "1.0.0"
+ns.VERSION  = "1.1.0"
 ns.PREFIX   = "EPITAPH"        -- addon message prefix (max 16 chars)
 ns.CHANNEL  = "EpitaphDeaths"  -- hidden custom channel shared by all users
 ns.PROTOCOL = 1                -- bump when the message format changes
@@ -205,6 +205,7 @@ local DEFAULTS = {
         heatmap = true,      -- hot zones on the world map
         historySync = true,  -- on login, ask other users for deaths we missed
         askEpitaph = true,   -- ask for an epitaph after dying without one
+        deathScreenshot = true, -- take a screenshot once the death banner is on screen
         badge = true,        -- small on-screen badge while a run is alive
         mobTooltip = true,   -- "killed N Hardcore players" in mob tooltips
         respects = true,     -- "Pay respects" button on other players' death banners

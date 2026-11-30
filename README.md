@@ -1,6 +1,6 @@
 <p align="center"><img src="assets/epitaph-logo-400.png" width="200" alt="Epitaph logo"></p>
 
-# Epitaph (v1.0.0)
+# Epitaph (v1.1.0)
 
 **Download:** [CurseForge](https://www.curseforge.com/wow/addons/epitaph) · [GitHub releases](https://github.com/Sincron1X/Epitaph/releases)
 
@@ -46,7 +46,7 @@ On login, Epitaph asks other users (hidden channel and guild) for the deaths tha
 - **One responder per request**: users who can answer wait a random 2-8 seconds; the first one answers and the others stand down when they see the reply.
 - **Paced**: replies are sent at one death per second (addon message limits), newest first, at most 40 per request.
 - **Recovered deaths** keep their original date and time, show no banner, and are marked "Recovered from history (via ...)" in the log tooltip. They feed the log, the stats and the hot zones. The witness count reported by the relayer is kept.
-- A chat summary appears once the sync is done ("History synced: 12 new deaths").
+- Once the sync is done, a notice sums up what happened while you were offline ("While you were away, 12 players fell. Deadliest: Hogger (3).").
 
 It can be turned off in Settings > Data, and "Sync history now" runs it on demand (once a minute at most).
 
@@ -68,6 +68,9 @@ Every run can have an epitaph: one line (up to 60 characters) for the character'
 Every finished run of every character on the account is kept (including characters that were deleted). The Graveyard tab shows each one as a headstone engraved with the name, level, race and class, dates, time survived, who or what killed them and where, the epitaph, and how many players paid their respects. "Show full screen" displays the gravestone large on a dark background, made for screenshots.
 
 Gravestones can be removed one by one (the "x" on each row) or all at once (Settings > Data > "Clear graveyard"), always after a confirmation. Removing a gravestone does not touch the death log, the hot zones or any current run.
+
+## Death screenshot
+When you die, Epitaph takes a screenshot about a second after your death banner appears, so the last moment of the run is saved in the game's Screenshots folder. Turn it off in Settings > Death alerts > "Take a screenshot when I die".
 
 ## Pay respects
 When another player's death banner appears, a "Pay respects (F)" button lets you salute them. The fallen player gets a notification ("Bob paid their respects to you", or a count when many arrive together) and the number is engraved on their gravestone. One salute per player per death. Can be hidden in Settings > Display.

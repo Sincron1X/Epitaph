@@ -266,6 +266,12 @@ ns:On("PLAYER_DEAD", function()
         trace.recorded = ns:Guard("death record", ns.AddDeath, ns, rec) and true or false
         trace.broadcast = ns:Guard("death broadcast", function() ns:BroadcastDeath(rec) return true end) or false
         trace.banner = ns:Guard("death banner", function() return ns:ShowBanner(rec) end) or false
+        -- A keepsake of the run's last moment, once the banner is on screen.
+        if ns.db.settings.deathScreenshot and type(Screenshot) == "function" then
+            C_Timer.After(1.2, function()
+                trace.screenshot = ns:Guard("death screenshot", function() Screenshot() return true end) or false
+            end)
+        end
         ns:Guard("death followups", ns.Fire, ns, "OWN_DEATH", rec)
     end
     C_Timer.After(0.5, function() ns:Guard("death finish", Finish) end)

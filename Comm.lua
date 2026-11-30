@@ -401,8 +401,8 @@ function ns:PrintDiag()
         if t.skipped then
             self:Chat("last own death: not announced (%s)", t.skipped)
         else
-            self:Chat("last own death: recorded %s, broadcast %s, banner %s",
-                tostring(t.recorded), tostring(t.broadcast), tostring(t.banner))
+            self:Chat("last own death: recorded %s, broadcast %s, banner %s, screenshot %s",
+                tostring(t.recorded), tostring(t.broadcast), tostring(t.banner), tostring(t.screenshot))
         end
     else
         self:Chat("last own death: none this session")

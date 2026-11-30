@@ -47,7 +47,7 @@ function ns:CreateGravestone(parent)
     local stone = card:CreateTexture(nil, "ARTWORK")
     stone:SetAllPoints()
     stone:SetTexture(STONE)
-    stone:SetVertexColor(0.66, 0.66, 0.68)
+    stone:SetVertexColor(1, 1, 1) -- the darker stone grey is baked into the texture
 
     local shadow = card:CreateTexture(nil, "BACKGROUND")
     shadow:SetTexture(STONE)
