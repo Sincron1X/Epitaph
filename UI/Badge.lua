@@ -43,6 +43,7 @@ local function Style()
     Skin:Panel(badge)
     Skin:Track(function()
         local r, g, b = Skin:Accent()
+        if ns.IsUndying and ns:IsUndying() then r, g, b = 1, 0.82, 0 end -- gold once Undying
         bar:SetVertexColor(r, g, b)
         tag:SetTextColor(r, g, b)
     end)
@@ -83,6 +84,16 @@ local function Update()
         return
     end
     Style()
+    local undying = ns:IsUndying(run)
+    tag:SetText(undying and L.BADGE_UNDYING or "HARDCORE")
+    if undying then
+        tag:SetTextColor(1, 0.82, 0)
+        bar:SetVertexColor(1, 0.82, 0)
+    else
+        local r, g, b = Skin:Accent()
+        tag:SetTextColor(r, g, b)
+        bar:SetVertexColor(r, g, b)
+    end
     main:SetText(L.BADGE_MAIN:format(UnitLevel("player"), SecondsToTime(time() - (run.startedAt or time()), true)))
     local parts = {}
     local state = ns:RulesState(run)

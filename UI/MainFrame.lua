@@ -134,7 +134,7 @@ end
 local function RefreshCurrent()
     if main and main:IsShown() and current and current.refresh then current.refresh() end
 end
-for _, msg in ipairs({ "DEATH_ADDED", "DEATH_UPDATED", "DEATHS_CLEARED", "RUN_CHANGED", "BANNER_LOCK_CHANGED", "GUILD_UPDATED", "SETTINGS_CHANGED", "GRAVEYARD_CHANGED" }) do
+for _, msg in ipairs({ "DEATH_ADDED", "DEATH_UPDATED", "DEATHS_CLEARED", "RUN_CHANGED", "BANNER_LOCK_CHANGED", "GUILD_UPDATED", "SETTINGS_CHANGED", "GRAVEYARD_CHANGED", "UNDYING_ADDED" }) do
     ns:Listen(msg, RefreshCurrent)
 end
 

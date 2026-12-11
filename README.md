@@ -1,6 +1,6 @@
 <p align="center"><img src="assets/epitaph-logo-400.png" width="200" alt="Epitaph logo"></p>
 
-# Epitaph (v1.1.0)
+# Epitaph (v1.2.0)
 
 **Download:** [CurseForge](https://www.curseforge.com/wow/addons/epitaph) · [GitHub releases](https://github.com/Sincron1X/Epitaph/releases)
 
@@ -68,6 +68,13 @@ Every run can have an epitaph: one line (up to 60 characters) for the character'
 Every finished run of every character on the account is kept (including characters that were deleted). The Graveyard tab shows each one as a headstone engraved with the name, level, race and class, dates, time survived, who or what killed them and where, the epitaph, and how many players paid their respects. "Show full screen" displays the gravestone large on a dark background, made for screenshots.
 
 Gravestones can be removed one by one (the "x" on each row) or all at once (Settings > Data > "Clear graveyard"), always after a confirmation. Removing a gravestone does not touch the death log, the hot zones or any current run.
+
+## Undying
+Reach level 60 without dying and every Epitaph user sees a gold banner: "Name reached level 60. Undying." Your Run tab and your badge turn gold. The run stays alive, so a death after 60 still ends it.
+
+The **Hall of the Undying** (Graveyard tab > Undying) lists everyone who reached 60 alive, newest first. Select a name to see its honour plaque: level, class, guild, play time, how long after the run started, whether the run rules were kept, and the date.
+
+Along the way, Epitaph marks **10, 24 and 48 hours of play** without dying with a notice; guildmates get a toast when "Announce my level milestones" is on.
 
 ## Death screenshot
 When you die, Epitaph takes a screenshot about a second after your death banner appears, so the last moment of the run is saved in the game's Screenshots folder. Turn it off in Settings > Death alerts > "Take a screenshot when I die".

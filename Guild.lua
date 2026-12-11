@@ -10,7 +10,7 @@ local L = ns.L
 -- Addon messages (GUILD channel only):
 --   S^proto^name^status^level^class^startedAt^endedAt^startedLevel^rules^violations
 --      status a=alive d=dead x=abandoned; rules = active rule letters (see Rules.lua)
---   A^proto^kind^name^level^class                                    announcement (kind: start | level)
+--   A^proto^kind^name^level^class^extra                              announcement (kind: start | level | hours; extra = hours)
 --   Q^proto                                                          "please send me your status"
 ------------------------------------------------------------------------------
 local SEP = "^"
@@ -85,9 +85,14 @@ function ns:SendStatus()
     }, SEP))
 end
 
-local function SendAnnounce(kind, level)
+local function SendAnnounce(kind, level, extra)
     local _, classFile = UnitClass("player")
-    ns:SendGuildMessage(table.concat({ "A", F(ns.PROTOCOL), kind, F(ns.PlayerName()), F(level), F(classFile) }, SEP))
+    ns:SendGuildMessage(table.concat({ "A", F(ns.PROTOCOL), kind, F(ns.PlayerName()), F(level), F(classFile), F(extra) }, SEP))
+end
+
+-- Hours of play survived (Undying.lua decides when).
+function ns:AnnounceHours(hours)
+    SendAnnounce("hours", UnitLevel("player"), hours)
 end
 
 -- Entries for the Guild tab: current guild only, alive first, then by level.
@@ -136,7 +141,8 @@ ns:On("PLAYER_LEVEL_UP", function(_, level)
     if not ns:IsRunActive() then return end
     level = tonumber(level)
     ns:SendStatus()
-    if level and MILESTONES[level] and ns.db.settings.milestones then
+    -- The level cap has its own, bigger moment for everyone (Undying.lua).
+    if level and MILESTONES[level] and level < (ns.MAX_LEVEL or 60) and ns.db.settings.milestones then
         SendAnnounce("level", level)
         local run = ns:GetRun()
         ns:GuildChat(L.GC_LEVEL:format(ns.PlayerName(), level, SecondsToTime(time() - (run.startedAt or time()))))
@@ -179,6 +185,8 @@ ns:Listen("COMM_MSG", function(kind, f, who, chatType)
         if e and level then e.level = level; ns:Fire("GUILD_UPDATED") end
         if f[3] == "start" or f[3] == "level" then
             ns:ShowBanner({ kind = f[3], name = who, level = level, class = class })
+        elseif f[3] == "hours" then
+            ns:ShowBanner({ kind = "hours", name = who, level = level, class = class, hours = N(f[7]) })
         end
     end
 end)

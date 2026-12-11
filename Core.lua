@@ -1,6 +1,6 @@
 local ADDON, ns = ...
 
-ns.VERSION  = "1.1.0"
+ns.VERSION  = "1.2.0"
 ns.PREFIX   = "EPITAPH"        -- addon message prefix (max 16 chars)
 ns.CHANNEL  = "EpitaphDeaths"  -- hidden custom channel shared by all users
 ns.PROTOCOL = 1                -- bump when the message format changes
@@ -191,6 +191,7 @@ local DEFAULTS = {
     graveyard = {},    -- finished runs of deleted characters (same name, new GUID)
     heat = {},         -- [deathId] = { mapID, x, y, killer, npcID, level, at }: hot zones and mob data, kept apart from the log
     myRuns = {},       -- [characterGUID] = snapshot of each of my runs (graveyard, timeline)
+    undying = {},      -- [name|at] = players who reached the level cap alive (Hall of the Undying)
     settings = {
         banner = true,
         sound = true,

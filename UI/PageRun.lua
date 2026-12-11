@@ -4,6 +4,7 @@ local Skin, W = ns.Skin, ns.W
 
 local GREEN = { 0.40, 0.85, 0.45 }
 local RED   = { 0.90, 0.25, 0.25 }
+local GOLD  = { 1.00, 0.82, 0.00 }
 
 ns:RegisterPage("run", L.TAB_RUN, 1, function(f)
     -- Character portrait (3D, live)
@@ -273,11 +274,17 @@ ns:RegisterPage("run", L.TAB_RUN, 1, function(f)
             line2:SetText("")
             startBtn:Show()
         elseif run.status == "alive" then
-            status:SetText(L.STATUS_ALIVE)
-            status:SetTextColor(unpack(GREEN))
+            local undying = run.undyingAt ~= nil
+            status:SetText(undying and L.STATUS_UNDYING or L.STATUS_ALIVE)
+            status:SetTextColor(unpack(undying and GOLD or GREEN))
             line1:SetText(L.ALIVE_FOR:format(SecondsToTime(time() - run.startedAt)))
             line2:SetText(L.STARTED_AT:format(run.startedLevel or 1, date("%d/%m/%Y", run.startedAt)))
-            if run.late then line3:SetText(L.LATE_START) end
+            if undying then
+                local t = run.undyingPlayed or (run.undyingAt - (run.startedAt or run.undyingAt))
+                line3:SetText(L.UNDYING_SINCE:format(date("%d/%m/%Y", run.undyingAt), SecondsToTime(t, true)))
+            elseif run.late then
+                line3:SetText(L.LATE_START)
+            end
             abandonBtn:Show()
         else
             local dead = run.status == "dead"

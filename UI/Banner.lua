@@ -182,13 +182,22 @@ end
 
 local function FillToast(rec)
     local who = ns.ClassColored(rec.name or L.UNKNOWN, rec.class)
+    local detailText = L.LEVEL_CLASS:format(rec.level or 0, ns.ClassName(rec.class))
+    local wordsText = L.TOAST_GUILD
     if rec.kind == "start" then
         title:SetText(L.TOAST_START:format(who))
+    elseif rec.kind == "hours" then
+        title:SetText(L.TOAST_HOURS:format(who, rec.hours or 0))
+    elseif rec.kind == "undying" then
+        title:SetText(rec.own and L.YOU_UNDYING or L.TOAST_UNDYING:format(who, rec.level or 0))
+        local t = rec.played or rec.runSeconds
+        if t then detailText = detailText .. "  -  " .. L.UNDYING_AFTER:format(SecondsToTime(t, true)) end
+        wordsText = L.UNDYING_WORDS
     else
         title:SetText(L.TOAST_LEVEL:format(who, rec.level or 0))
     end
-    detail:SetText(L.LEVEL_CLASS:format(rec.level or 0, ns.ClassName(rec.class)))
-    words:SetText(L.TOAST_GUILD)
+    detail:SetText(detailText)
+    words:SetText(wordsText)
     ShowClassIcon(rec.class)
     banner:SetBackdropBorderColor(unpack(TOAST_BORDER))
     portrait:SetBackdropBorderColor(unpack(TOAST_BORDER))
@@ -262,6 +271,7 @@ end
 local function PassesFilters(rec)
     if rec.own then return true end -- your own death always shows
     local s = ns.db.settings
+    if rec.kind == "undying" then return s.banner and true or false, "banners off" end -- rare: for everyone
     if rec.kind then return s.guildToasts and true or false, "guild toasts off" end
     if not s.banner then return false, "banners off" end
     if (rec.level or 0) < (s.minLevel or 1) then return false, "below min level" end
