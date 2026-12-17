@@ -1,6 +1,6 @@
 local ADDON, ns = ...
 
-ns.VERSION  = "1.3.0-beta1"
+ns.VERSION  = "1.3.0-beta2"
 ns.PREFIX   = "EPITAPH"        -- addon message prefix (max 16 chars)
 ns.CHANNEL  = "EpitaphDeaths"  -- hidden custom channel shared by all users
 ns.PROTOCOL = 1                -- bump when the message format changes
@@ -204,6 +204,7 @@ local DEFAULTS = {
         guildToasts = true,  -- show guildmates' run/level announcements
         milestones = true,   -- announce own level milestones
         heatmap = true,      -- hot zones on the world map
+        radar = true,        -- danger radar: deadly spots, deadly creatures, close calls
         historySync = true,  -- on login, ask other users for deaths we missed
         askEpitaph = true,   -- ask for an epitaph after dying without one
         deathScreenshot = true, -- take a screenshot once the death banner is on screen

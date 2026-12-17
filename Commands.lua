@@ -70,6 +70,13 @@ SlashCmdList.EPITAPH = function(input)
             ns:SetHeatmap(b)
             ns:Print(L.SETTING_SET, "heatmap", b and L.ON or L.OFF)
         end
+    elseif cmd == "radar" then
+        local b = OnOff(arg)
+        if b == nil then PrintHelp() else
+            ns.db.settings.radar = b
+            ns:Print(L.SETTING_SET, "radar", b and L.ON or L.OFF)
+            ns:Fire("SETTINGS_CHANGED")
+        end
     elseif cmd == "alerts" then
         if arg == "nearby" or arg == "guild" or arg == "all" then
             ns.db.settings.alertScope = arg

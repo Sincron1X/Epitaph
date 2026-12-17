@@ -1,6 +1,6 @@
 <p align="center"><img src="assets/epitaph-logo-400.png" width="200" alt="Epitaph logo"></p>
 
-# Epitaph (v1.2.0)
+# Epitaph (v1.3.0-beta2)
 
 **Download:** [CurseForge](https://www.curseforge.com/wow/addons/epitaph) · [GitHub releases](https://github.com/Sincron1X/Epitaph/releases)
 
@@ -68,6 +68,15 @@ Every run can have an epitaph: one line (up to 60 characters) for the character'
 Every finished run of every character on the account is kept (including characters that were deleted). The Graveyard tab shows each one as a headstone engraved with the name, level, race and class, dates, time survived, who or what killed them and where, the epitaph, and how many players paid their respects. "Show full screen" displays the gravestone large on a dark background, made for screenshots.
 
 Gravestones can be removed one by one (the "x" on each row) or all at once (Settings > Data > "Clear graveyard"), always after a confirmation. Removing a gravestone does not touch the death log, the hot zones or any current run.
+
+## Danger radar
+Epitaph warns you before you die, using every death it has recorded:
+
+- **Deadly ground**: when you walk into a spot where three or more players within 3 levels of yours died, a notice tells you how many and which creature killed most of them.
+- **Deadly creature**: when you target a creature that killed three or more players within 3 levels of yours, a "Careful" notice gives the count and their levels.
+- **Close call**: when someone dies near you, a notice says who, how far away (in yards when the map allows it) and to what.
+
+Each place warns once every 10 minutes and each creature once every 5, so the radar stays quiet when you farm an area. It does nothing inside instances, where the game hides your position. Turn it off in Settings > Display, or with `/ep radar off`.
 
 ## Undying
 Reach level 60 without dying and every Epitaph user sees a gold banner: "Name reached level 60. Undying." Your Run tab and your badge turn gold. The run stays alive, so a death after 60 still ends it.

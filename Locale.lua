@@ -260,6 +260,7 @@ L.BADGE_DRAG     = "Drag to move - then lock it"
 
 -- Pay respects
 L.OPT_RESPECTS       = "Show \"Pay respects\" on death banners"
+L.OPT_RADAR          = "Danger radar: warn me about deadly spots and creatures"
 L.BTN_RESPECTS       = "Pay respects (F)"
 L.BTN_RESPECTS_DONE  = "Respects paid"
 L.RESPECTS_PAID      = "You paid your respects to %s."
@@ -273,6 +274,13 @@ L.TT_MOB_KILLED     = "Killed %d Hardcore players"
 L.TT_MOB_KILLED_ONE = "Killed 1 Hardcore player"
 L.TT_MOB_LEVEL      = "(level %d)"
 L.TT_MOB_LEVELS     = "(levels %d-%d)"
+L.RADAR_AREA        = "Deadly ground: %d players around your level died here."
+L.RADAR_AREA_KILLER = "Deadly ground: %d players around your level died here, most to %s."
+L.RADAR_FALLS       = "falls"
+L.RADAR_MOB         = "Careful: %s killed %d players around your level %s."
+L.RADAR_NEAR_YARDS  = "Close call: %s just fell %d yards from you%s."
+L.RADAR_NEAR        = "Close call: %s just fell near you%s."
+L.RADAR_BY          = ", killed by %s"
 
 -- Game options and addon drawer
 L.OPTIONS_DESC  = "All settings are in the Epitaph window."
@@ -298,6 +306,7 @@ L.HELP = {
     "/ep alerts nearby|guild|all - banners for guild & zone, guild only, or everyone",
     "/ep minlevel <n> - only alert for deaths at level n or higher",
     "/ep heatmap on|off - hot zones on the world map",
+    "/ep radar on|off - danger radar (deadly spots, deadly creatures, close calls)",
     "/ep move, /ep lock, /ep resetpos - move the death banner and the badge",
     "/ep test - show a test banner",
     "/ep ping - check which Epitaph users can hear you, /ep diag - connection details",

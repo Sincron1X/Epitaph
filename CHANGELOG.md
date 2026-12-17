@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.3.0-beta2 - Danger radar
+
+- **Danger radar**: Epitaph now warns you before you die, not only after.
+  - **Deadly ground**: walk into a spot where several players around your level died and you get a notice, with the creature that killed most of them.
+  - **Deadly creature**: target a creature that killed several players around your level and you get a "Careful" notice with their levels.
+  - **Close call**: someone just died near you, and you learn how far away and to what.
+  - One notice per place or creature, then quiet for a while. Turn it off in Settings > Display or with `/ep radar off`.
+
 ## 1.3.0-beta1 - WoW: Forever 1.60.2 PTR (official Hardcore)
 
 Beta for testing on the WoW: Forever PTR, where the official Hardcore ruleset is in early testing.
