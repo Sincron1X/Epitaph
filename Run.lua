@@ -38,7 +38,7 @@ function ns:IsRunActive()
     return run ~= nil and run.status == "alive"
 end
 
-function ns:StartRun()
+function ns:StartRun(official)
     local run = self:GetRun()
     if run and run.status == "alive" then
         self:Print(L.RUN_ALREADY)
@@ -54,11 +54,12 @@ function ns:StartRun()
         name = self.PlayerName(),
         startedAt = time(),
         startedLevel = level,
-        late = level > 1,
+        late = not official and level > 1,
+        official = official or nil,
         guid = UnitGUID("player"),
     }
     self:Print(L.RUN_STARTED)
-    if level > 1 then self:Print(L.RUN_LATE, level) end
+    if level > 1 and not official then self:Print(L.RUN_LATE, level) end
     self:Fire("RUN_CHANGED", self.char.run)
     self:Fire("RUN_STARTED", self.char.run)
 end

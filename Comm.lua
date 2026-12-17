@@ -394,6 +394,13 @@ function ns:PrintDiag()
     self:Chat("rejected: %s", list(diag.rejected))
     if diag.lastNameMismatch then self:Chat("last name mismatch: %s", diag.lastNameMismatch) end
     self:Chat("my name: %s", tostring(self.PlayerName()))
+    local hc = self.IsOfficialHardcore and self:IsOfficialHardcore()
+    local iface
+    if type(GetBuildInfo) == "function" then iface = select(4, GetBuildInfo()) end
+    self:Chat("client interface %s | official hardcore: %s", tostring(iface),
+        hc == nil and "no known call" or tostring(hc))
+    local api = self.HardcoreApiSurvey and self:HardcoreApiSurvey() or {}
+    self:Chat("hardcore API: %s", #api > 0 and table.concat(api, ", ", 1, math.min(#api, 12)) or "none found")
     self:Chat("alerts: banner %s, scope %s, min level %s",
         tostring(s.banner), tostring(s.alertScope), tostring(s.minLevel))
     local t = self.deathTrace

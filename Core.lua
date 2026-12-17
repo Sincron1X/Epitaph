@@ -1,6 +1,6 @@
 local ADDON, ns = ...
 
-ns.VERSION  = "1.2.0"
+ns.VERSION  = "1.3.0-beta1"
 ns.PREFIX   = "EPITAPH"        -- addon message prefix (max 16 chars)
 ns.CHANNEL  = "EpitaphDeaths"  -- hidden custom channel shared by all users
 ns.PROTOCOL = 1                -- bump when the message format changes

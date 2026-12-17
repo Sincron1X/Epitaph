@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.3.0-beta1 - WoW: Forever 1.60.2 PTR (official Hardcore)
+
+Beta for testing on the WoW: Forever PTR, where the official Hardcore ruleset is in early testing.
+
+- Loads on both the live game and the 1.60.2 PTR.
+- On an official Hardcore character the Epitaph run starts on its own (no /ep start), and the Run tab says the game enforces one life.
+- `/ep diag` shows the client's interface version and which Hardcore functions the game offers to addons, to help Epitaph hook into the official ruleset before it goes live.
+
 ## 1.2.0 - The survivors update
 
 - **Undying**: reach level 60 without dying and every Epitaph user sees a gold banner with your name. Your Run tab and badge turn gold: you are Undying. Your run stays alive, so a later death still counts.

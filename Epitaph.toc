@@ -1,8 +1,8 @@
-## Interface: 16001
+## Interface: 16001, 16002
 ## Title: Epitaph
 ## Notes: Self-imposed Hardcore death log for WoW: Forever. One life, every death remembered.
 ## Author: Simone
-## Version: 1.2.0
+## Version: 1.3.0-beta1
 ## OptionalDeps: EllesmereUI
 ## IconTexture: Interface\AddOns\Epitaph\Media\icon
 ## AddonCompartmentFunc: Epitaph_OnAddonCompartmentClick
@@ -24,6 +24,7 @@ Runs.lua
 Rules.lua
 Respects.lua
 Undying.lua
+Hardcore.lua
 UI\Skin.lua
 UI\Widgets.lua
 UI\Toast.lua

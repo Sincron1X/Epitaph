@@ -282,6 +282,8 @@ ns:RegisterPage("run", L.TAB_RUN, 1, function(f)
             if undying then
                 local t = run.undyingPlayed or (run.undyingAt - (run.startedAt or run.undyingAt))
                 line3:SetText(L.UNDYING_SINCE:format(date("%d/%m/%Y", run.undyingAt), SecondsToTime(t, true)))
+            elseif run.official then
+                line3:SetText(L.OFFICIAL_RUN)
             elseif run.late then
                 line3:SetText(L.LATE_START)
             end
