@@ -50,6 +50,7 @@ function ns:HardcoreApiSurvey()
     end
     scan(_G, "")
     scan(C_GameRules, "C_GameRules.")
+    scan(C_PlayerInfo, "C_PlayerInfo.")
     if Enum then scan(Enum.GameRule, "Enum.GameRule.") end
     table.sort(found)
     return found
@@ -72,3 +73,27 @@ end
 ns:On("PLAYER_LOGIN", function()
     C_Timer.After(5, function() ns:Guard("official hardcore", AdoptOfficialRun) end)
 end)
+
+------------------------------------------------------------------------------
+-- Helpers for the rest of Epitaph
+------------------------------------------------------------------------------
+
+-- This character plays under the official ruleset (one life enforced by the game).
+function ns:IsOfficial(run)
+    run = run or self:GetRun()
+    if run and run.official then return true end
+    return self:IsOfficialHardcore() == true
+end
+
+-- Self-Found: no mail, auction house or trading, chosen at character creation.
+-- Same caution as above: only calls that exist and answer count.
+local SELF_FOUND_AURA = "Self-Found Adventurer"
+function ns:IsSelfFound()
+    local v = C_PlayerInfo and Truthy(C_PlayerInfo.IsSelfFoundActive)
+    if v ~= nil then return v end
+    if C_UnitAuras and C_UnitAuras.GetAuraDataBySpellName then
+        local ok, aura = pcall(C_UnitAuras.GetAuraDataBySpellName, "player", SELF_FOUND_AURA, "HELPFUL")
+        if ok and not ns.IsSecret(aura) then return aura ~= nil end
+    end
+    return nil
+end

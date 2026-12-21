@@ -71,6 +71,25 @@ ns:RegisterPage("run", L.TAB_RUN, 1, function(f)
     rulesState:SetPoint("LEFT", prevChip, "RIGHT", 12, 0)
 
     local function RefreshRules(run)
+        local official = run ~= nil and ns:IsOfficial(run)
+        if official then
+            -- Self-Found replaces Epitaph's run rules: the game enforces them.
+            rulesTitle:Show(); rulesHint:Hide(); rulesState:Show()
+            rulesTitle:SetText(L.RULESET_LABEL)
+            for _, c in ipairs(chips) do c:Hide() end
+            rulesState:ClearAllPoints()
+            rulesState:SetPoint("TOPLEFT", rulesTitle, "BOTTOMLEFT", 0, -10)
+            local sf = ns:IsSelfFound()
+            if sf then
+                rulesState:SetText(L.RULESET_SELF_FOUND); rulesState:SetTextColor(unpack(GOLD))
+            else
+                rulesState:SetText(L.RULESET_HARDCORE); rulesState:SetTextColor(unpack(GREEN))
+            end
+            return
+        end
+        rulesTitle:SetText(L.RULES_LABEL)
+        rulesState:ClearAllPoints()
+        rulesState:SetPoint("LEFT", prevChip, "RIGHT", 12, 0)
         local show = run ~= nil
         rulesTitle:SetShown(show); rulesHint:SetShown(show); rulesState:SetShown(show)
         local editable = ns:CanEditRules()
@@ -287,7 +306,7 @@ ns:RegisterPage("run", L.TAB_RUN, 1, function(f)
             elseif run.late then
                 line3:SetText(L.LATE_START)
             end
-            abandonBtn:Show()
+            abandonBtn:SetShown(not run.official) -- one life is the game's rule there
         else
             local dead = run.status == "dead"
             status:SetText(dead and L.STATUS_DEAD or L.STATUS_ABANDONED)

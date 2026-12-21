@@ -70,6 +70,13 @@ SlashCmdList.EPITAPH = function(input)
             ns:SetHeatmap(b)
             ns:Print(L.SETTING_SET, "heatmap", b and L.ON or L.OFF)
         end
+    elseif cmd == "graves" then
+        local b = OnOff(arg)
+        if b == nil then PrintHelp() else
+            ns.db.settings.graves = b
+            ns:Print(L.SETTING_SET, "graves", b and L.ON or L.OFF)
+            ns:Fire("SETTINGS_CHANGED")
+        end
     elseif cmd == "radar" then
         local b = OnOff(arg)
         if b == nil then PrintHelp() else

@@ -89,6 +89,7 @@ ns:RegisterPage("settings", L.TAB_SETTINGS, 6, function(f)
     c = Check(L.OPT_MOBTOOLTIP, "mobTooltip", c)
     c = Check(L.OPT_RESPECTS, "respects", c)
     c = Check(L.OPT_RADAR, "radar", c)
+    c = Check(L.OPT_GRAVES, "graves", c)
 
     -- Right: world map ----------------------------------------------------------
     local mapTitle = Section(L.SECTION_MAP, c)

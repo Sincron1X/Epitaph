@@ -9,7 +9,8 @@ local L = ns.L
 --  * Time milestones: 10, 24 and 48 hours of play without dying.
 --
 -- Addon message, sent on every route a death uses:
---   V^proto^name^level^class^race^guild^runSeconds^playedSeconds^rules^violations^late^at
+--   V^proto^name^level^class^race^guild^runSeconds^playedSeconds^rules^violations^late^at^official^selfFound
+-- (the last two were added in 1.3.0; older clients ignore them)
 ------------------------------------------------------------------------------
 local SEP = "^"
 ns.MAX_LEVEL = 60
@@ -72,6 +73,11 @@ function ns:UndyingList()
     return list
 end
 
+-- The official title for reaching 60 alive, when the game grants one.
+function ns:UndyingTitle(e)
+    return e.selfFound and L.TITLE_LONE_SURVIVOR or L.TITLE_UNDYING
+end
+
 function ns:IsUndying(run)
     run = run or self:GetRun()
     return run ~= nil and run.status == "alive" and run.undyingAt ~= nil
@@ -94,18 +100,25 @@ local function MarkUndying(level)
         runSeconds = now - (run.startedAt or now), played = run.undyingPlayed,
         rules = ns.RulesCode and ns:RulesCode(run) or "", violations = run.violations or 0,
         late = run.late, at = now, own = true,
+        official = ns.IsOfficial and ns:IsOfficial(run) or nil,
+        selfFound = ns.IsSelfFound and ns:IsSelfFound() == true or nil,
     }
     Store(e)
     ns:Fire("RUN_CHANGED", run)
     ns:Guard("undying banner", function() ns:ShowBanner({ kind = "undying", own = true, name = e.name,
-        level = level, class = classFile, played = e.played, runSeconds = e.runSeconds }) end)
+        level = level, class = classFile, played = e.played, runSeconds = e.runSeconds,
+        official = e.official, selfFound = e.selfFound }) end)
     ns:Guard("undying broadcast", function()
         ns.SendAll(table.concat({ "V", F(ns.PROTOCOL), F(e.name), F(level), F(classFile), F(raceFile),
             F(e.guild), F(e.runSeconds), F(e.played), F(e.rules), F(e.violations), e.late and "1" or "",
-            F(now) }, SEP), true)
+            F(now), e.official and "1" or "", e.selfFound and "1" or "" }, SEP), true)
     end)
     local played = e.played and SecondsToTime(e.played, true) or SecondsToTime(e.runSeconds, true)
-    ns:GuildChat(L.GC_UNDYING:format(e.name, level, played))
+    if e.official then
+        ns:GuildChat(L.GC_TITLE:format(e.name, ns:UndyingTitle(e), played))
+    else
+        ns:GuildChat(L.GC_UNDYING:format(e.name, level, played))
+    end
 end
 
 ns:On("PLAYER_LEVEL_UP", function(_, level)
@@ -137,11 +150,12 @@ ns:Listen("COMM_MSG", function(kind, f, who)
         name = who, level = N(f[4]), class = S(f[5]), race = S(f[6]), guild = S(f[7]),
         runSeconds = N(f[8]), played = N(f[9]), rules = f[10] or "", violations = N(f[11]) or 0,
         late = f[12] == "1", at = at,
+        official = f[14] == "1" or nil, selfFound = f[15] == "1" or nil,
     }
     if (e.level or 0) < ns.MAX_LEVEL then return end
     if Store(e) then
         ns:ShowBanner({ kind = "undying", name = e.name, level = e.level, class = e.class,
-            played = e.played, runSeconds = e.runSeconds })
+            played = e.played, runSeconds = e.runSeconds, official = e.official, selfFound = e.selfFound })
     end
 end)
 

@@ -157,6 +157,10 @@ local function ReadRecap()
         info.killer = ns.SafeText(blow.sourceName, 32)
         info.spell = ns.SafeText(blow.spellName, 32)
         info.npcID = NpcIdFromGuid(blow.sourceGUID) -- may be absent or secret
+        local g = blow.sourceGUID
+        if type(g) == "string" and not ns.IsSecret(g) and g:sub(1, 7) == "Player-" then
+            info.byPlayer = true -- a duel to the death, or open PvP
+        end
     end
 
     -- Who dealt the most damage in the recap window.
@@ -239,6 +243,8 @@ ns:On("PLAYER_DEAD", function()
         witnesses = {},
     }
     if type(rec.level) ~= "number" or ns.IsSecret(rec.level) then rec.level = run.level or 1 end
+    local pvp = SafeCall(UnitIsPVP, "player")
+    rec.pvpFlagged = (pvp and not ns.IsSecret(pvp)) and true or nil
 
     ns:Guard("death end run", ns.EndRun, ns, "dead", rec.id)
 
@@ -254,6 +260,7 @@ ns:On("PLAYER_DEAD", function()
             rec.topDamage = info.topDamage
             rec.killerSource = "recap"
             rec.npcID = info.npcID
+            rec.byPlayer = info.byPlayer
         elseif tries < 4 then
             C_Timer.After(1, Finish)
             return

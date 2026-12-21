@@ -142,7 +142,8 @@ ns:On("PLAYER_LEVEL_UP", function(_, level)
     level = tonumber(level)
     ns:SendStatus()
     -- The level cap has its own, bigger moment for everyone (Undying.lua).
-    if level and MILESTONES[level] and level < (ns.MAX_LEVEL or 60) and ns.db.settings.milestones then
+    if level and MILESTONES[level] and level < (ns.MAX_LEVEL or 60) and ns.db.settings.milestones
+        and not (ns.IsOfficial and ns:IsOfficial()) then -- official realms have Hardcore achievements for these
         SendAnnounce("level", level)
         local run = ns:GetRun()
         ns:GuildChat(L.GC_LEVEL:format(ns.PlayerName(), level, SecondsToTime(time() - (run.startedAt or time()))))

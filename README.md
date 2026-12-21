@@ -1,6 +1,6 @@
 <p align="center"><img src="assets/epitaph-logo-400.png" width="200" alt="Epitaph logo"></p>
 
-# Epitaph (v1.3.0-beta2)
+# Epitaph (v1.3.0-beta3)
 
 **Download:** [CurseForge](https://www.curseforge.com/wow/addons/epitaph) · [GitHub releases](https://github.com/Sincron1X/Epitaph/releases)
 
@@ -77,6 +77,27 @@ Epitaph warns you before you die, using every death it has recorded:
 - **Close call**: when someone dies near you, a notice says who, how far away (in yards when the map allows it) and to what.
 
 Each place warns once every 10 minutes and each creature once every 5, so the radar stays quiet when you farm an area. It does nothing inside instances, where the game hides your position. Turn it off in Settings > Display, or with `/ep radar off`.
+
+## Here lies...
+Every recorded death keeps its exact spot. Walk within about 12 yards of it and an inscription fades in under the middle of the screen, engraved like a stone:
+
+> HERE LIES
+> Sonnino Pira, level 23
+> "Should have stayed in Deathknell."
+
+Without an epitaph it says what killed them. Each grave speaks once every half hour, and your own fresh grave stays quiet while you stand on it. Turn it off in Settings > Display or with `/ep graves off`.
+
+## Official Hardcore realms
+WoW: Forever's Hardcore ruleset goes live on 4 February 2027. On those realms Epitaph adapts to what the game already does:
+
+- the run starts on its own and cannot be abandoned;
+- the Run tab shows the ruleset (Hardcore or Self-Found) instead of Epitaph's run rules, which Self-Found replaces;
+- every death counts as confirmed: the server is the witness;
+- level 10-50 guild toasts are off, since the game has Hardcore achievements for them;
+- reaching 60 is announced with the official title, **the Undying**, or **the Lone Survivor** for Self-Found;
+- **Duels to the Death** are recognized (a player killing blow while you were not flagged for PvP), announced, and ranked in the Graveyard's **Duels** view by the ears each duellist has collected.
+
+`/ep diag` lists the Hardcore functions the client offers, to help support the ruleset as it evolves.
 
 ## Undying
 Reach level 60 without dying and every Epitaph user sees a gold banner: "Name reached level 60. Undying." Your Run tab and your badge turn gold. The run stays alive, so a death after 60 still ends it.

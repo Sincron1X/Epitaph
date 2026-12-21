@@ -21,13 +21,16 @@ ns:RegisterPage("graveyard", L.TAB_GRAVEYARD, 3, function(f)
     list:SetWidth(LIST_W)
     Skin:Panel(list)
 
-    local chipW = math.floor((LIST_W - 22) / 2)
+    local chipW = math.floor((LIST_W - 28) / 3)
     local fallenChip = W.Chip(list, L.HALL_FALLEN, function() return mode == "fallen" end,
         function() mode = "fallen"; selected = nil; offset = 0; Render() end, chipW)
     fallenChip:SetPoint("TOPLEFT", 8, -3)
     local undyingChip = W.Chip(list, L.HALL_UNDYING, function() return mode == "undying" end,
         function() mode = "undying"; selected = nil; offset = 0; Render() end, chipW)
     undyingChip:SetPoint("LEFT", fallenChip, "RIGHT", 6, 0)
+    local duelsChip = W.Chip(list, L.HALL_DUELS, function() return mode == "duels" end,
+        function() mode = "duels"; selected = nil; offset = 0; Render() end, chipW)
+    duelsChip:SetPoint("LEFT", undyingChip, "RIGHT", 6, 0)
 
     local rowsCount = 11
     local rows = {}
@@ -116,11 +119,27 @@ ns:RegisterPage("graveyard", L.TAB_GRAVEYARD, 3, function(f)
     local pYou = PLine("GameFontNormal", GOLD, 14)
     pTitle:SetText(L.HALL_TITLE:upper())
 
+    local function FillDuels(w)
+        pTitle:SetText(L.DUELS_TITLE)
+        pName:SetText(w.name or L.UNKNOWN)
+        pClass:SetText(L.DUELS_WINS:format(w.wins))
+        pGuild:SetText("")
+        local lines = {}
+        for i = 1, math.min(5, #w.victims) do
+            local d = w.victims[i]
+            lines[#lines + 1] = L.DUELS_VICTIM:format(d.loser or "?", d.loserLevel or 0, date("%d/%m/%Y", d.at or 0))
+        end
+        pReached:SetText(table.concat(lines, "\n"))
+        pPlayed:SetText(""); pDays:SetText(""); pRules:SetText(""); pDate:SetText(""); pYou:SetText("")
+    end
+
     local function FillPlaque(e)
         pName:SetText(ns.ClassColored(e.name or L.UNKNOWN, e.class))
         pClass:SetText(L.LEVEL_CLASS:format(e.level or 0, ns.ClassName(e.class)))
         pGuild:SetText(e.guild and L.HALL_GUILD:format(e.guild) or "")
-        pReached:SetText(L.HALL_REACHED:format(e.level or 0))
+        pTitle:SetText(e.official and ns:UndyingTitle(e):upper() or L.HALL_TITLE:upper())
+        local mode = e.official and (e.selfFound and (L.HALL_OFFICIAL .. "  -  " .. L.HALL_SELF_FOUND) or L.HALL_OFFICIAL) or nil
+        pReached:SetText(L.HALL_REACHED:format(e.level or 0) .. (mode and ("\n" .. mode) or ""))
         pPlayed:SetText(e.played and L.HALL_PLAYED:format(SecondsToTime(e.played, true)) or "")
         pDays:SetText(e.runSeconds and L.HALL_DAYS:format(SecondsToTime(e.runSeconds, true)) or "")
         local rules = e.rules ~= nil and e.rules ~= "" and ((e.violations or 0) > 0 and L.HALL_RULES_BROKEN or L.HALL_RULES_CLEAN) or ""
@@ -140,11 +159,18 @@ ns:RegisterPage("graveyard", L.TAB_GRAVEYARD, 3, function(f)
     Render = function()
         fallenChip:Refresh()
         undyingChip:Refresh()
-        local hall = mode == "undying"
-        entries = hall and ns:UndyingList() or ns:FallenRuns()
+        duelsChip:Refresh()
+        local duels = mode == "duels"
+        local hall = mode == "undying" or duels
+        entries = duels and ns:DuelRanking() or (mode == "undying" and ns:UndyingList()) or ns:FallenRuns()
         offset = math.max(0, math.min(offset, #entries - rowsCount))
         local found = false
-        for _, e in ipairs(entries) do if e == selected then found = true end end
+        for _, e in ipairs(entries) do
+            -- duel rankings are rebuilt on each render: match them by winner name
+            if e == selected or (duels and selected and selected.name == e.name) then
+                selected = e; found = true
+            end
+        end
         if not found then selected = entries[1] end
 
         for i = 1, rowsCount do
@@ -152,7 +178,9 @@ ns:RegisterPage("graveyard", L.TAB_GRAVEYARD, 3, function(f)
             if e then
                 row.entry = e
                 row.name:SetText(ns.ClassColored(e.name or L.UNKNOWN, e.class))
-                if hall then
+                if duels then
+                    row.info:SetText(L.DUELS_ROW:format(e.wins, date("%d/%m/%Y", e.last or 0)))
+                elseif hall then
                     row.info:SetText(L.HALL_ROW:format(e.level or 0, e.at and date("%d/%m/%Y", e.at) or "?"))
                 else
                     local fate = e.status == "abandoned" and L.GRAVE_ROW_ABANDONED or L.GRAVE_ROW_FELL
@@ -171,10 +199,12 @@ ns:RegisterPage("graveyard", L.TAB_GRAVEYARD, 3, function(f)
         card:SetShown(has and not hall)
         shareBtn:SetShown(has and not hall)
         plaque:SetShown(has and hall)
-        empty:SetText(hall and L.HALL_EMPTY or L.GRAVE_EMPTY)
+        empty:SetText(duels and L.DUELS_EMPTY or (hall and L.HALL_EMPTY) or L.GRAVE_EMPTY)
         empty:SetShown(not has)
         if has then
-            if hall then FillPlaque(selected) else card:SetEntry(selected) end
+            if duels then FillDuels(selected)
+            elseif hall then FillPlaque(selected)
+            else card:SetEntry(selected) end
         end
     end
 

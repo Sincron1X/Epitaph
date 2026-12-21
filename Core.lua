@@ -1,6 +1,6 @@
 local ADDON, ns = ...
 
-ns.VERSION  = "1.3.0-beta2"
+ns.VERSION  = "1.3.0-beta3"
 ns.PREFIX   = "EPITAPH"        -- addon message prefix (max 16 chars)
 ns.CHANNEL  = "EpitaphDeaths"  -- hidden custom channel shared by all users
 ns.PROTOCOL = 1                -- bump when the message format changes
@@ -192,6 +192,7 @@ local DEFAULTS = {
     heat = {},         -- [deathId] = { mapID, x, y, killer, npcID, level, at }: hot zones and mob data, kept apart from the log
     myRuns = {},       -- [characterGUID] = snapshot of each of my runs (graveyard, timeline)
     undying = {},      -- [name|at] = players who reached the level cap alive (Hall of the Undying)
+    makgora = {},      -- duels to the death heard of: { winner, loser, loserLevel, loserClass, at }
     settings = {
         banner = true,
         sound = true,
@@ -205,6 +206,7 @@ local DEFAULTS = {
         milestones = true,   -- announce own level milestones
         heatmap = true,      -- hot zones on the world map
         radar = true,        -- danger radar: deadly spots, deadly creatures, close calls
+        graves = true,       -- "Here lies..." when walking over the spot where someone fell
         historySync = true,  -- on login, ask other users for deaths we missed
         askEpitaph = true,   -- ask for an epitaph after dying without one
         deathScreenshot = true, -- take a screenshot once the death banner is on screen
@@ -311,6 +313,7 @@ function ns:WitnessCount(rec)
 end
 
 function ns:IsConfirmed(rec)
+    if self.IsOfficialHardcore and self:IsOfficialHardcore() == true then return true end -- the server is the witness
     -- Deaths recovered from history carry the witness count claimed by the relayer.
     return math.max(self:WitnessCount(rec), rec.claimedWitnesses or 0) >= self.CONFIRM_THRESHOLD
 end

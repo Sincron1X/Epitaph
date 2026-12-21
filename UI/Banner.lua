@@ -189,7 +189,12 @@ local function FillToast(rec)
     elseif rec.kind == "hours" then
         title:SetText(L.TOAST_HOURS:format(who, rec.hours or 0))
     elseif rec.kind == "undying" then
-        title:SetText(rec.own and L.YOU_UNDYING or L.TOAST_UNDYING:format(who, rec.level or 0))
+        if rec.official then
+            local t = ns:UndyingTitle(rec)
+            title:SetText(rec.own and L.YOU_TITLE:format(t) or L.TOAST_TITLE:format(who, t))
+        else
+            title:SetText(rec.own and L.YOU_UNDYING or L.TOAST_UNDYING:format(who, rec.level or 0))
+        end
         local t = rec.played or rec.runSeconds
         if t then detailText = detailText .. "  -  " .. L.UNDYING_AFTER:format(SecondsToTime(t, true)) end
         wordsText = L.UNDYING_WORDS

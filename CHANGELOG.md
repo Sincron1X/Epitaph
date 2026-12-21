@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.3.0-beta3 - Ready for official Hardcore
+
+- **"Here lies..."**: walk within a few yards of the exact spot where someone fell and their inscription fades in on screen: name, level, and their epitaph (or what killed them). Each grave speaks once every half hour. Turn it off in Settings > Display or with `/ep graves off`.
+- **Duels to the Death (Mak'gora)**: on official Hardcore realms, a death at the hands of a player who was not flagged for PvP is a Duel to the Death. Epitaph announces it to every Epitaph user, and the Graveyard gets a third view, **Duels**: duellists ranked by the ears on their string, with their last victims.
+- **Official titles**: on official Hardcore realms, reaching level 60 alive is announced with the game's title, **the Undying**, or **the Lone Survivor** for Self-Found characters. The Hall of the Undying shows both.
+- **Official Hardcore realms**, where the game already enforces the rules:
+  - the Run tab shows the ruleset (Hardcore or Self-Found) instead of Epitaph's run rules;
+  - no Abandon button, and no "unconfirmed" deaths: the server is the witness;
+  - no guild toasts at levels 10-50, which the game covers with its Hardcore achievements.
+- On the Normal ruleset nothing changes: self-imposed Hardcore works as before.
+
 ## 1.3.0-beta2 - Danger radar
 
 - **Danger radar**: Epitaph now warns you before you die, not only after.
